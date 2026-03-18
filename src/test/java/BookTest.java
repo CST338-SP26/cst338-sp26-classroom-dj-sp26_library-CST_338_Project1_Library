@@ -1,10 +1,9 @@
-import static org.junit.jupiter.api.Assertions.assertNotNull;
-import static org.junit.jupiter.api.Assertions.assertNull;
-
 import java.time.LocalDate;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+
+import static org.junit.jupiter.api.Assertions.*;
 
 
 /**
@@ -101,12 +100,20 @@ class BookTest {
         assertEquals(book2.getISBN(), book3.getISBN());     //equality test
     }
 
+
+
+
     @Test
     void setISBN() {
-        book4.setISBN(ISBN_);                   //set value to new parameter, setter test
-        assertNotEquals(ISBN, book4.getISBN()); //setter test
-        assertEquals(ISBN_, book4.getISBN());   //setter test
+        String oldISBN = book4.getISBN();
+        String newISBN = "1234567890";
+
+        book4.setISBN(newISBN);
+
+        assertNotEquals(oldISBN, book4.getISBN());
+        assertEquals(newISBN, book4.getISBN());
     }
+
 
     @Test
     void getTitle() {
